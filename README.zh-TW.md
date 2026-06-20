@@ -35,19 +35,18 @@ gh auth refresh -h github.com -s user
 ## Skill 結構
 
 ```text
-.agent/
-  skills/
-    github-star-list-organizer/
-      SKILL.md
-      agents/
-        openai.yaml
-      scripts/
-        github_star_list_organizer.py
+skills/
+  github-star-list-organizer/
+    SKILL.md
+    agents/
+      openai.yaml
+    scripts/
+      github_star_list_organizer.py
 ```
 
 ## 安裝方式
 
-把 `.agent/skills/github-star-list-organizer` 保留或複製到 agent runtime 可以讀取本地 skills 的 workspace。
+把 `skills/github-star-list-organizer` 保留或複製到 agent runtime 可以讀取本地 skills 的 workspace。
 
 在 Codex 類 workspace 中，可以用以下名稱呼叫：
 
@@ -62,19 +61,19 @@ $github-star-list-organizer
 1. 確認 bundled command 可用：
 
 ```bash
-python3 .agent/skills/github-star-list-organizer/scripts/github_star_list_organizer.py --help
+python3 skills/github-star-list-organizer/scripts/github_star_list_organizer.py --help
 ```
 
 2. 快照目前 stars 和 lists：
 
 ```bash
-python3 .agent/skills/github-star-list-organizer/scripts/github_star_list_organizer.py snapshot
+python3 skills/github-star-list-organizer/scripts/github_star_list_organizer.py snapshot
 ```
 
 3. 產生本地分類計畫：
 
 ```bash
-python3 .agent/skills/github-star-list-organizer/scripts/github_star_list_organizer.py plan
+python3 skills/github-star-list-organizer/scripts/github_star_list_organizer.py plan
 ```
 
 4. 審查產生的檔案：
@@ -91,25 +90,25 @@ README.md
 5. 將確認後的 lists 同步到 GitHub：
 
 ```bash
-python3 .agent/skills/github-star-list-organizer/scripts/github_star_list_organizer.py sync
+python3 skills/github-star-list-organizer/scripts/github_star_list_organizer.py sync
 ```
 
 6. 核對 GitHub list 數量：
 
 ```bash
-python3 .agent/skills/github-star-list-organizer/scripts/github_star_list_organizer.py verify
+python3 skills/github-star-list-organizer/scripts/github_star_list_organizer.py verify
 ```
 
 7. 檢查 stale lists：
 
 ```bash
-python3 .agent/skills/github-star-list-organizer/scripts/github_star_list_organizer.py list-stale
+python3 skills/github-star-list-organizer/scripts/github_star_list_organizer.py list-stale
 ```
 
 8. 只有在你看過 list 名稱與數量並明確同意後，才刪除 stale lists：
 
 ```bash
-python3 .agent/skills/github-star-list-organizer/scripts/github_star_list_organizer.py delete-stale --yes
+python3 skills/github-star-list-organizer/scripts/github_star_list_organizer.py delete-stale --yes
 ```
 
 ## 自訂分類規則
@@ -144,7 +143,7 @@ python3 .agent/skills/github-star-list-organizer/scripts/github_star_list_organi
 發布前可以掃描 skill 檔案：
 
 ```bash
-rg -n --hidden -i "(api[_-]?key|secret|token|password|credential|private[_-]?key|github_pat_|ghp_|sk-)" .agent README.md README.zh-TW.md
+rg -n --hidden -i "(api[_-]?key|secret|token|password|credential|private[_-]?key|github_pat_|ghp_|sk-)" skills README.md README.zh-TW.md
 ```
 
 `github_star_snapshot.json`、`starred_repos.json`、`repo_readme_summaries.json` 這類生成檔可能包含你的個人 starred repo 歷史。提交或公開前請另外確認。

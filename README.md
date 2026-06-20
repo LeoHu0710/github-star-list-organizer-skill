@@ -35,19 +35,18 @@ gh auth refresh -h github.com -s user
 ## Skill Layout
 
 ```text
-.agent/
-  skills/
-    github-star-list-organizer/
-      SKILL.md
-      agents/
-        openai.yaml
-      scripts/
-        github_star_list_organizer.py
+skills/
+  github-star-list-organizer/
+    SKILL.md
+    agents/
+      openai.yaml
+    scripts/
+      github_star_list_organizer.py
 ```
 
 ## Install
 
-Copy or keep the `.agent/skills/github-star-list-organizer` directory in a workspace where your agent runtime can discover local skills.
+Copy or keep the `skills/github-star-list-organizer` directory in a workspace where your agent runtime can discover local skills.
 
 For Codex-style workspaces, the skill can be referenced as:
 
@@ -62,19 +61,19 @@ Run commands from the repository root.
 1. Check the bundled command:
 
 ```bash
-python3 .agent/skills/github-star-list-organizer/scripts/github_star_list_organizer.py --help
+python3 skills/github-star-list-organizer/scripts/github_star_list_organizer.py --help
 ```
 
 2. Snapshot your current stars and lists:
 
 ```bash
-python3 .agent/skills/github-star-list-organizer/scripts/github_star_list_organizer.py snapshot
+python3 skills/github-star-list-organizer/scripts/github_star_list_organizer.py snapshot
 ```
 
 3. Generate a local plan:
 
 ```bash
-python3 .agent/skills/github-star-list-organizer/scripts/github_star_list_organizer.py plan
+python3 skills/github-star-list-organizer/scripts/github_star_list_organizer.py plan
 ```
 
 4. Review the generated files:
@@ -91,25 +90,25 @@ README.md
 5. Sync approved lists to GitHub:
 
 ```bash
-python3 .agent/skills/github-star-list-organizer/scripts/github_star_list_organizer.py sync
+python3 skills/github-star-list-organizer/scripts/github_star_list_organizer.py sync
 ```
 
 6. Verify GitHub list counts:
 
 ```bash
-python3 .agent/skills/github-star-list-organizer/scripts/github_star_list_organizer.py verify
+python3 skills/github-star-list-organizer/scripts/github_star_list_organizer.py verify
 ```
 
 7. Inspect stale lists:
 
 ```bash
-python3 .agent/skills/github-star-list-organizer/scripts/github_star_list_organizer.py list-stale
+python3 skills/github-star-list-organizer/scripts/github_star_list_organizer.py list-stale
 ```
 
 8. Delete stale lists only after you explicitly approve the list names and counts:
 
 ```bash
-python3 .agent/skills/github-star-list-organizer/scripts/github_star_list_organizer.py delete-stale --yes
+python3 skills/github-star-list-organizer/scripts/github_star_list_organizer.py delete-stale --yes
 ```
 
 ## Custom Classification Rules
@@ -144,7 +143,7 @@ This repository should not contain GitHub tokens, API keys, private SSH keys, lo
 Before publishing changes, scan the skill files:
 
 ```bash
-rg -n --hidden -i "(api[_-]?key|secret|token|password|credential|private[_-]?key|github_pat_|ghp_|sk-)" .agent README.md README.zh-TW.md
+rg -n --hidden -i "(api[_-]?key|secret|token|password|credential|private[_-]?key|github_pat_|ghp_|sk-)" skills README.md README.zh-TW.md
 ```
 
 Generated files such as `github_star_snapshot.json`, `starred_repos.json`, and `repo_readme_summaries.json` may contain your personal starred repository history. Review them carefully before committing or publishing.

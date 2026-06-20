@@ -10,7 +10,7 @@ description: Organize GitHub starred repositories into prefixed flat GitHub Star
 Use the bundled script for deterministic work:
 
 ```bash
-python3 .agent/skills/github-star-list-organizer/scripts/github_star_list_organizer.py --help
+python3 skills/github-star-list-organizer/scripts/github_star_list_organizer.py --help
 ```
 
 Follow this order:
@@ -18,28 +18,28 @@ Follow this order:
 1. Verify `gh auth status` succeeds. If GitHub rejects Star List mutations, refresh the token with `gh auth refresh -h github.com -s user`.
 2. Snapshot current state before mutations:
    ```bash
-   python3 .agent/skills/github-star-list-organizer/scripts/github_star_list_organizer.py snapshot
+   python3 skills/github-star-list-organizer/scripts/github_star_list_organizer.py snapshot
    ```
 3. Generate the local plan and report. By default this inspects the first 10,000 characters of each repository README:
    ```bash
-   python3 .agent/skills/github-star-list-organizer/scripts/github_star_list_organizer.py plan
+   python3 skills/github-star-list-organizer/scripts/github_star_list_organizer.py plan
    ```
 4. Review `repo_readme_summaries.json`, `github_star_lists.json`, and `taxonomy_suggestions.json` with the user if categories are subjective.
 5. Sync approved prefixed flat lists to GitHub:
    ```bash
-   python3 .agent/skills/github-star-list-organizer/scripts/github_star_list_organizer.py sync
+   python3 skills/github-star-list-organizer/scripts/github_star_list_organizer.py sync
    ```
 6. Verify GitHub list counts match the local plan:
    ```bash
-   python3 .agent/skills/github-star-list-organizer/scripts/github_star_list_organizer.py verify
+   python3 skills/github-star-list-organizer/scripts/github_star_list_organizer.py verify
    ```
 7. Detect stale lists:
    ```bash
-   python3 .agent/skills/github-star-list-organizer/scripts/github_star_list_organizer.py list-stale
+   python3 skills/github-star-list-organizer/scripts/github_star_list_organizer.py list-stale
    ```
 8. Ask the user whether to delete stale lists. If and only if the user explicitly confirms, run:
    ```bash
-   python3 .agent/skills/github-star-list-organizer/scripts/github_star_list_organizer.py delete-stale --yes
+   python3 skills/github-star-list-organizer/scripts/github_star_list_organizer.py delete-stale --yes
    ```
 
 ## Safety Rules
@@ -96,13 +96,13 @@ Use this evidence together with repo description and topics. If README fetching 
 For faster dry-runs or offline tests, use:
 
 ```bash
-python3 .agent/skills/github-star-list-organizer/scripts/github_star_list_organizer.py --skip-readmes plan
+python3 skills/github-star-list-organizer/scripts/github_star_list_organizer.py --skip-readmes plan
 ```
 
 For deeper inspection, adjust:
 
 ```bash
-python3 .agent/skills/github-star-list-organizer/scripts/github_star_list_organizer.py --readme-char-limit 12000 plan
+python3 skills/github-star-list-organizer/scripts/github_star_list_organizer.py --readme-char-limit 12000 plan
 ```
 
 ## Controlled Expansion
