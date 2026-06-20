@@ -1,0 +1,4 @@
+interface:
+  display_name: "GitHub Star List Organizer"
+  short_description: "Classify stars with README evidence"
+  default_prompt: "Use $github-star-list-organizer to inspect README evidence and reorganize my GitHub starred repositories into approved prefixed Star Lists."
